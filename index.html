@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PortfoliobyChau</title>
+<meta name="claude:search" content="Portfolio của một video editor video ngắn: đếm ngược đầu phim, ba trang Giới thiệu, Dự án, Dịch vụ, có lưới video dọc, khối dự án nổi bật, thẻ phóng sự ngang 16:9 trong lưới, trình phát có các mốc bấm để tua, bảng giá và liên hệ Zalo. Tông kem, hồng đất, nâu espresso, chữ Oswald in hoa, song ngữ Việt Anh.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%232a1f1b%22/%3E%3Cpath%20d%3D%22M44%2021.5A15%2015%200%201%200%2044%2042.5%22%20fill%3D%22none%22%20stroke%3D%22%23f5eee5%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M28%2025.5v13l11-6.5z%22%20fill%3D%22%23e9a493%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%232a1f1b%22/%3E%3Cpath%20d%3D%22M44%2021.5A15%2015%200%201%200%2044%2042.5%22%20fill%3D%22none%22%20stroke%3D%22%23f5eee5%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M28%2025.5v13l11-6.5z%22%20fill%3D%22%23e9a493%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,6 +182,7 @@ section{padding:80px 0}
 .case-did{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .case-did li{font-size:13px;border:1px solid rgba(245,238,229,.28);padding:5px 12px;border-radius:99px}
 @media (max-width:860px){.case{grid-template-columns:1fr;gap:26px;padding:16px}.case-media video{max-width:380px;margin:0 auto}.case-meta{gap:24px}}
+
 .ba-feature{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:28px}
 .ba-feature video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--dark);display:block}
 .ba-text .mono{color:var(--gold)}
@@ -388,7 +390,20 @@ section{padding:80px 0}
 .card.wide .thumb{aspect-ratio:auto;height:0;padding-bottom:calc((100% - 16px) / 2 * 16 / 9)}
 @media (max-width:640px){.card.wide .thumb{padding-bottom:calc((100% - 12px) / 2 * 16 / 9)}}
 .card.wide .thumb img,.card.wide .thumb video{object-fit:contain}
+.card.wide .thumb img.bl{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.25)}
+.card.wide .thumb img.bl + img{z-index:1}
+.card.wide .thumb video{z-index:1}
+.thumb .new{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(245,238,229,.94);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.thumb .new::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.thumb .fmt{position:absolute;left:8px;bottom:8px;z-index:2;font-size:10px;font-weight:600;letter-spacing:.1em;background:rgba(42,31,27,.75);color:#f5eee5;padding:3px 7px;border-radius:2px}
+.m-ch{list-style:none;display:grid;gap:6px;margin:-8px 0 22px}
+.m-ch:empty{display:none}
+.m-ch button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;background:none;border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px;line-height:1.4}
+.m-ch button b{font-family:var(--display);font-weight:400;font-size:15px;letter-spacing:.05em;color:var(--rose);font-variant-numeric:tabular-nums}
+.m-ch button:hover,.m-ch button.on{border-color:var(--rose)}
+.m-ch button.on{background:var(--panel)}
 .m video.wide{height:auto;width:min(1100px,92vw);aspect-ratio:16/9;max-height:84vh}
+@media (min-width:1101px){.m video.wide{width:min(1000px,calc(96vw - 360px))}}
 .m:has(video.wide){grid-template-columns:auto 280px}
 @media (max-width:1100px){.m:has(video.wide){grid-template-columns:1fr}.m:has(video.wide) .m-side{display:none}}
 .card h5{font-size:15px;font-weight:600;line-height:1.5;letter-spacing:.015em}
@@ -568,7 +583,6 @@ dialog::backdrop{background:rgba(42,31,27,.88)}
     <div class="strip" aria-label="Tất cả video"><div class="track" id="track"></div></div>
     <p class="strip-hint mono" data-en="Tap any video to watch it in full">Nhấn vào video bất kỳ để xem chi tiết</p>
     <div class="wrap">
-      <div class="case" id="case" data-r></div>
       <div class="ba-feature" data-r>
         <video src="m/truoc-sau.mp4" poster="m/truoc-sau.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
         <div class="ba-text">
@@ -673,7 +687,7 @@ dialog::backdrop{background:rgba(42,31,27,.88)}
       <div class="mono" id="m-group"></div>
       <h3 id="m-title"></h3>
       <p id="m-desc"></p>
-      <div class="tags" id="m-tags"></div>
+      <ol class="m-ch" id="m-ch"></ol>
       <div class="m-nav"><button id="m-prev" data-en="← Previous">← Video trước</button><button id="m-next" data-en="Next →">Video sau →</button></div>
     </div>
   </div>
@@ -682,6 +696,7 @@ dialog::backdrop{background:rgba(42,31,27,.88)}
 <script>
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const V = {
+  ps:{t:"Những vết xước", k:"Phóng sự ngang 16:9 có phỏng vấn", g:"phong-su", f:"Phóng sự", dur:"1:10", wide:true, isNew:true, src:"v/phong-su.mp4", poster:"t/phong-su.jpg", tags:["Thanh tên nhân vật","Phụ đề tiếng Việt"], ch:[[0,"Tiêu đề mở đầu"],[3,"Phóng viên dẫn tại hiện trường"],[19,"Phỏng vấn người đi đường"],[26,"Người dân sống gần khu vực"],[46,"Hiện trạng bức tường"]], d:"Phóng sự ngắn về bức tường gốm sứ từng được ghi nhận Kỷ lục Guinness. Phóng viên mở đầu tại hiện trường, sau đó là ý kiến của người đi đường và người dân sống gần khu vực, kết lại bằng những cận cảnh vết xước trên bức tường."},
   v12:{t:"POV: Đi săn giày chạy mới", k:"Mở đầu bằng góc nhìn POV", g:"thuong-hieu", f:"Video quảng bá", dur:"0:36", tags:["Dựng theo nhịp nhạc","Chữ hiệu ứng"], d:"Video quảng bá giày chạy XTEP theo dạng POV đi săn giày mới: mở đầu bằng câu hook trên nền tường gạch, sau đó là trải nghiệm thử giày tại cửa hàng, cắt theo nhịp nhạc và kết bằng hashtag thương hiệu."},
   v10:{t:"Thâm mụn mãi không hết?", k:"Mở đầu bằng cận cảnh da", g:"spa", f:"Trước và sau", dur:"1:30", tags:["Cận cảnh da","Phụ đề nhấn chữ"], d:"Video mở đầu bằng cận cảnh làn da cùng câu hỏi quen thuộc của người bị thâm mụn, giúp người xem nhận ra vấn đề của chính mình ngay từ giây đầu."},
   v11:{t:"Đốm nâu", k:"Hình ảnh thực tế làm điểm nhấn", g:"spa", f:"Trước và sau", dur:"1:04", tags:["Chữ hiệu ứng","Cận cảnh da"], d:"Hình ảnh da trước điều trị được đặt lên đầu, kết hợp chữ hiệu ứng vàng đen để tạo điểm nhấn trước khi chuyên gia giải thích."},
@@ -697,18 +712,19 @@ const V = {
 };
 /* Dự án nổi bật: hiện thành khối lớn ở đầu mục Dự án. Đổi id để chọn video khác. */
 const FEATURE = {id:"v12", client:"XTEP", did:["Câu hook POV ở giây đầu","Cắt cảnh theo nhịp nhạc","Chữ hiệu ứng và chuyển cảnh","Chỉnh màu sản phẩm","Kết bằng hashtag thương hiệu"]};
-const ORDER = ["v12","v10","v11","v9","v1","v2","v3","v4","v5","v6","v7","v8"];
+const ORDER = ["ps","v12","v10","v11","v9","v1","v2","v3","v4","v5","v6","v7","v8"];
 /* Lĩnh vực. Thêm lĩnh vực mới: thêm 1 dòng ở đây + 1 dòng ở EN.GROUPS bên dưới, rồi gán g:"id" cho video. */
 const GROUPS = [
   {id:"all", title:"Tất cả", note:"Toàn bộ video em đã dựng. Chọn một lĩnh vực để lọc, nhấn vào video để xem đầy đủ, di chuột lên để xem nhanh."},
   {id:"spa", title:"Spa & làm đẹp", note:"Video trước và sau, chuyên gia chia sẻ kiến thức trước camera. Em đảm nhận phần chữ, phụ đề, icon minh hoạ và nhịp dựng để nội dung dễ theo dõi đến cuối."},
-  {id:"thuong-hieu", title:"Quảng bá thương hiệu", note:"Video quảng bá sản phẩm và thương hiệu, dựng theo nhịp nhạc với chuyển cảnh và chữ hiệu ứng để giữ người xem từ giây đầu."}
+  {id:"thuong-hieu", title:"Quảng bá thương hiệu", note:"Video quảng bá sản phẩm và thương hiệu, dựng theo nhịp nhạc với chuyển cảnh và chữ hiệu ứng để giữ người xem từ giây đầu."},
+  {id:"phong-su", title:"Phóng sự", note:"Phóng sự ngắn quay ngoài hiện trường, có phóng viên dẫn chuyện và phỏng vấn người dân."}
 ];
 const SVC = [
   {k:"Theo video", t:"Dựng video", p:"Dựng hoàn chỉnh từng video từ clip anh chị cung cấp, sẵn sàng đăng lên TikTok, Facebook Reels và YouTube Shorts.", li:["Video 9:16, chất lượng Full HD","Chữ mở đầu và phụ đề tiếng Việt","Chỉnh màu, logo, nhạc nền","Chỉnh sửa tối đa 3 lần"]}
 ];
 const VIEWS = [{id:"gioi-thieu", t:"Giới thiệu"},{id:"du-an", t:"Dự án"},{id:"dich-vu", t:"Dịch vụ"}];
-const poster = id => `t/${id}.jpg`, src = id => `v/${id}.mp4`;
+const poster = id => V[id].poster || `t/${id}.jpg`, src = id => V[id].src || `v/${id}.mp4`;
 
 /* ---------- song ngữ ---------- */
 let lang = "vi";
@@ -716,6 +732,7 @@ try { lang = localStorage.getItem("pf-lang") === "en" ? "en" : "vi"; } catch (e)
 const L = (vi, en) => lang === "en" ? en : vi;
 const EN = {
   V:{
+    ps:{f:"Reportage", t:"Scratches", k:"Landscape 16:9 reportage with interviews", tags:["Name lower thirds","Vietnamese subtitles"], ch:[[0,"Opening title"],[3,"Reporter on location"],[19,"Passer-by interview"],[26,"Local residents"],[46,"The wall today"]], d:"A short reportage about the ceramic mosaic wall that once set a Guinness World Record. The reporter opens on location, then passers-by and nearby residents share what they know, ending on close-ups of the scratches left on the wall."},
     v12:{f:"Promo video", t:"POV: Hunting for new running shoes", k:"Opens with a POV hook", tags:["Cut to the beat","Animated text"], d:"A promo for XTEP running shoes in a POV shoe-hunting format: a hook line over a brick wall, then trying the shoes in store, cut to the beat and closed with the brand hashtag."},
     v10:{f:"Before and after", t:"Acne scars that won't fade?", k:"Opens with a skin close-up", tags:["Skin close-up","Highlighted subtitles"], d:"The video opens with a close-up of the skin and a question everyone with acne scars has asked, so viewers recognize their own problem from the first second."},
     v11:{f:"Before and after", t:"Brown spots", k:"Real footage as the focal point", tags:["Animated text","Skin close-up"], d:"Footage of the skin before treatment comes first, paired with yellow and black animated text to create impact before the expert explains."},
@@ -732,7 +749,8 @@ const EN = {
   GROUPS:[
     {title:"All", note:"Every video I have edited. Pick a field to filter, click a video to watch it in full, hover to preview."},
     {title:"Spa & beauty", note:"Before-and-after videos and experts sharing knowledge on camera. I handle the text, subtitles, icons and pacing so the content is easy to follow to the end."},
-    {title:"Brand promos", note:"Product and brand promo videos, cut to the beat with transitions and animated text to hold viewers from the first second."}
+    {title:"Brand promos", note:"Product and brand promo videos, cut to the beat with transitions and animated text to hold viewers from the first second."},
+    {title:"Reportage", note:"Short on-location reportage with a reporter and interviews with local people."}
   ],
   SVC:[{k:"Per video", t:"Video editing", p:"Complete editing of each video from the footage you provide, ready to post on TikTok, Facebook Reels and YouTube Shorts.", li:["9:16 video, Full HD quality","Opening text and Vietnamese subtitles","Color correction, logo, background music","Up to 3 rounds of revisions"]}],
   VIEWS:["About","Projects","Services"],
@@ -865,6 +883,7 @@ document.addEventListener("click", e => {
   if (contact && +a.dataset.go === cur) document.getElementById("lien-he").scrollIntoView({behavior:"smooth"});
 });
 addEventListener("hashchange", () => { const i = VIEWS.findIndex(v => "#" + v.id === location.hash); if (i >= 0 && i !== cur) go(i); });
+
 const start = Math.max(0, VIEWS.findIndex(v => "#" + v.id === location.hash));
 show(start, scrollTo);
 
@@ -891,9 +910,10 @@ renderMQ();
 
 /* ---------- cột thumbnail trôi ở banner trang chủ ---------- */
 (function(){
+  const TALL = ORDER.filter(id => !V[id].wide);
   const cols = [[0,3,6,9],[1,4,7,10],[2,5,8,0],[3,6,9,1],[4,7,10,2],[5,8,1,4]];
   document.getElementById("thumb-cols").innerHTML = cols.map((c, i) => {
-    const imgs = [...c, ...c].map(k => `<img src="${poster(ORDER[k])}" alt="" loading="lazy">`).join("");
+    const imgs = [...c, ...c].map(k => `<img src="${poster(TALL[k])}" alt="" loading="lazy">`).join("");
     return `<div class="tcol${i % 2 ? " rev" : ""}" style="--dur:${34 + i * 5}s"><div class="tcol-in">${imgs}</div></div>`;
   }).join("");
 })();
@@ -906,28 +926,16 @@ function renderTrack(){
 renderTrack();
 
 /* ---------- dự án: khối nổi bật + lưới video ---------- */
-const panelsEl = document.getElementById("panels"), caseEl = document.getElementById("case");
+const panelsEl = document.getElementById("panels");
 const gTitle = id => GROUPS.find(g => g.id === id)?.title || "";
 function renderGroups(){
-  const f = V[FEATURE.id];
-  caseEl.innerHTML = `
-    <div class="case-media"><video src="${src(FEATURE.id)}" poster="${poster(FEATURE.id)}" controls playsinline preload="none"></video></div>
-    <div class="case-text">
-      <div class="mono">${L("Dự án nổi bật","Featured project")} - ${gTitle(f.g)}</div>
-      <h3>${f.t}</h3>
-      <dl class="case-meta"><div><dt>${L("Khách hàng","Client")}</dt><dd>${FEATURE.client}</dd></div><div><dt>${L("Thời lượng","Length")}</dt><dd>${f.dur}</dd></div><div><dt>${L("Định dạng","Format")}</dt><dd>9:16</dd></div></dl>
-      <p>${f.d}</p>
-      <div class="mono case-did-h">${L("Em đã làm","What I did")}</div>
-      <ul class="case-did">${FEATURE.did.map(x => `<li>${x}</li>`).join("")}</ul>
-    </div>`;
-  const ids = ORDER.filter(id => id !== FEATURE.id);
   panelsEl.innerHTML = `<div class="panel">
     <div class="panel-head"><h4>${L("Video đã dựng","More work")}</h4><p>${L("Nhấn vào video để xem đầy đủ, di chuột lên để xem nhanh.","Click a video to watch it in full, hover to preview.")}</p></div>
-    <div class="grid">${ids.map(id => `
-      <button class="card" data-play="${id}" aria-label="${L("Xem","Watch")} ${V[id].t}">
-        <div class="thumb"><img src="${poster(id)}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${src(id)}"></video><span class="dur">${V[id].dur}</span></div>
-        <span class="cat">${V[id].f || gTitle(V[id].g)}</span><h5>${V[id].t}</h5><span class="k">${V[id].k}</span><div class="tags">${V[id].tags.slice(0,2).map(t => `<span>${t}</span>`).join("")}</div>
-      </button>`).join("")}</div></div>`;
+    <div class="grid">${ORDER.map(id => { const v = V[id]; return `
+      <button class="card${v.wide ? " wide" : ""}" data-play="${id}" aria-label="${L("Xem","Watch")} ${v.t}">
+        <div class="thumb">${v.wide ? `<img class="bl" src="${poster(id)}" alt="">` : ""}<img src="${poster(id)}" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="${src(id)}"></video>${v.isNew ? `<span class="new">${L("Mới","New")}</span>` : ""}${v.wide ? `<span class="fmt">16:9</span>` : ""}<span class="dur">${v.dur}</span></div>
+        <span class="cat">${v.f || gTitle(v.g)}</span><h5>${v.t}</h5><span class="k">${v.k}</span>
+      </button>`; }).join("")}</div></div>`;
 }
 renderGroups();
 panelsEl.addEventListener("pointerover", e => {
@@ -971,13 +979,19 @@ function play(id){
   vi = ORDER.indexOf(id); const v = V[id];
   mv.classList.toggle("wide", !!v.wide);
   mv.src = src(id); mv.poster = poster(id);
-  document.getElementById("m-group").textContent = (v.f ? gTitle(v.g) + " - " + v.f : gTitle(v.g)) + " - " + v.dur;
+  document.getElementById("m-group").textContent = (v.f && v.f !== gTitle(v.g) ? gTitle(v.g) + " - " + v.f : gTitle(v.g)) + " - " + v.dur;
   document.getElementById("m-title").textContent = v.t;
   document.getElementById("m-desc").innerHTML = `<b style="color:var(--ink);display:block;margin-bottom:6px">${v.k}</b>${v.d}`;
-  document.getElementById("m-tags").innerHTML = v.tags.map(t => `<span>${t}</span>`).join("");
+  renderCh(v);
   if (!modal.open) modal.showModal();
   mv.play().catch(() => {});
 }
+/* mốc thời gian trong trình phát (video có ch) */
+const mCh = document.getElementById("m-ch");
+function fmtT(t){ return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+function renderCh(v){ mCh.innerHTML = (v.ch || []).map(([t, n]) => `<li><button data-t="${t}"><b>${fmtT(t)}</b>${n}</button></li>`).join(""); }
+mCh.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mv.currentTime = +b.dataset.t; mv.play().catch(() => {}); });
+mv.addEventListener("timeupdate", () => { const bs = [...mCh.querySelectorAll("button")]; bs.forEach((b, i) => { const a = +b.dataset.t, z = bs[i+1] ? +bs[i+1].dataset.t : Infinity; b.classList.toggle("on", mv.currentTime >= a && mv.currentTime < z); }); });
 document.addEventListener("click", e => { const t = e.target.closest("[data-play]"); if (t) play(t.dataset.play); });
 document.getElementById("m-close").onclick = () => modal.close();
 document.getElementById("m-prev").onclick = () => play(ORDER[(vi - 1 + ORDER.length) % ORDER.length]);
@@ -1013,7 +1027,7 @@ function setLang(l){
   });
   document.querySelectorAll("[data-count][data-done]").forEach(el => el.textContent = el.dataset.count + suffixOf(el));
   renderMQ(); renderTrack(); renderGroups(); renderSvc(); paintLangUI();
-  if (modal.open) { const v = V[ORDER[vi]]; document.getElementById("m-group").textContent = (v.f ? gTitle(v.g) + " - " + v.f : gTitle(v.g)) + " - " + v.dur; document.getElementById("m-title").textContent = v.t; document.getElementById("m-desc").innerHTML = `<b style="color:var(--ink);display:block;margin-bottom:6px">${v.k}</b>${v.d}`; document.getElementById("m-tags").innerHTML = v.tags.map(t => `<span>${t}</span>`).join(""); }
+  if (modal.open) { const v = V[ORDER[vi]]; document.getElementById("m-group").textContent = (v.f && v.f !== gTitle(v.g) ? gTitle(v.g) + " - " + v.f : gTitle(v.g)) + " - " + v.dur; document.getElementById("m-title").textContent = v.t; document.getElementById("m-desc").innerHTML = `<b style="color:var(--ink);display:block;margin-bottom:6px">${v.k}</b>${v.d}`; renderCh(v); }
 }
 document.getElementById("lang-btn").onclick = () => setLang(lang === "en" ? "vi" : "en");
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
